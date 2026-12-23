@@ -61,7 +61,6 @@
       color: var(--text-sub);
     }
 
-    /* 상단 뷔페 소스바 */
     .sauce-bar-card {
       background: var(--card-bg);
       border: 2px solid var(--border-soft);
@@ -127,7 +126,7 @@
       background: linear-gradient(145deg, #e7eaed, #bcc2c8);
       border-radius: 12px;
       padding: 6px;
-      box-shadow: inset 0 2px 3px rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.12);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), 0 4px 8px rgba(0,0,0,0.12);
       position: relative;
       border: 1px solid #aeb4ba;
     }
@@ -138,13 +137,15 @@
       border-radius: 8px;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 4px 10px rgba(0,0,0,0.28);
+      box-shadow: inset 0 5px 12px rgba(0,0,0,0.34);
     }
 
     .tray-gloss {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.38), transparent 55%);
+      background:
+        radial-gradient(ellipse at 28% 22%, rgba(255,255,255,0.45), transparent 45%),
+        radial-gradient(ellipse at 72% 78%, rgba(0,0,0,0.18), transparent 50%);
       pointer-events: none;
     }
 
@@ -230,7 +231,7 @@
       bottom: 0;
       left: 6px;
       width: 10px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.65), transparent);
+      background: linear-gradient(90deg, rgba(255,255,255,0.68), transparent);
       pointer-events: none;
     }
 
@@ -242,6 +243,91 @@
     .ing-unit {
       font-size: 0.85rem;
       color: var(--text-sub);
+    }
+
+    /* 재료별 사실적 질감 */
+    .tex-peanut {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,235,200,0.35) 0%, transparent 40%),
+        radial-gradient(circle at 70% 65%, rgba(120,70,25,0.28) 0%, transparent 45%),
+        repeating-radial-gradient(circle at 40% 50%, #c89457 0px, #b88142 8px, #d19e62 16px);
+    }
+
+    .tex-soy {
+      background:
+        radial-gradient(ellipse at 30% 25%, rgba(140,85,55,0.35) 0%, transparent 50%),
+        linear-gradient(160deg, #4b2618, #21100a 75%, #160a06);
+    }
+
+    .tex-garlic {
+      background-color: #dfd0a3;
+      background-image:
+        radial-gradient(circle at 20% 25%, #fff9e6 2px, transparent 3.5px),
+        radial-gradient(circle at 60% 20%, #f5e9c2 3px, transparent 4.5px),
+        radial-gradient(circle at 80% 55%, #fff7df 2.5px, transparent 4px),
+        radial-gradient(circle at 35% 70%, #cbb47e 3px, transparent 5px),
+        radial-gradient(circle at 55% 80%, #fcf4da 2.5px, transparent 4px),
+        radial-gradient(circle at 15% 65%, #e8d8ab 3px, transparent 4.5px),
+        radial-gradient(circle at 45% 45%, #fff8e2 3px, transparent 5px);
+      background-size: 28px 28px;
+    }
+
+    .tex-scallion {
+      background-color: #3d752b;
+      background-image:
+        radial-gradient(ellipse at 25% 30%, #8ad16d 3px, #4d8e39 5px, transparent 6px),
+        radial-gradient(ellipse at 70% 25%, #a3e084 2.5px, #589c43 4.5px, transparent 5.5px),
+        radial-gradient(ellipse at 50% 65%, #79bf61 3.5px, #376c27 5.5px, transparent 6.5px),
+        radial-gradient(ellipse at 20% 75%, #9ad97c 2.5px, #468233 4.5px, transparent 5.5px),
+        radial-gradient(ellipse at 82% 72%, #6ab352 3px, #2f5e21 5px, transparent 6px);
+      background-size: 26px 24px;
+    }
+
+    .tex-chiliOil {
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255,140,80,0.4) 0%, transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(120,10,5,0.45) 0%, transparent 45%),
+        linear-gradient(145deg, #d93426, #9e1b14 60%, #75110c);
+    }
+
+    .tex-oyster {
+      background:
+        radial-gradient(ellipse at 35% 30%, rgba(165,105,80,0.35) 0%, transparent 48%),
+        linear-gradient(160deg, #5e3023, #331710 70%, #240f0a);
+    }
+
+    .tex-sesameOil {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,235,150,0.45) 0%, transparent 45%),
+        linear-gradient(150deg, #e0b044, #b8821d 65%, #8f6110);
+    }
+
+    .tex-vinegar {
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,245,0.5) 0%, transparent 48%),
+        linear-gradient(160deg, #ebdcba, #cab079 70%, #a98e57);
+    }
+
+    .tex-chiliPowder {
+      background-color: #b5241b;
+      background-image:
+        radial-gradient(circle at 20% 25%, #e64d3e 1.2px, transparent 2px),
+        radial-gradient(circle at 55% 40%, #8f160f 1.5px, transparent 2.5px),
+        radial-gradient(circle at 80% 20%, #f0604f 1px, transparent 1.8px),
+        radial-gradient(circle at 35% 75%, #c92f22 1.5px, transparent 2.3px),
+        radial-gradient(circle at 70% 80%, #ff7a61 1px, transparent 1.8px);
+      background-size: 16px 16px;
+    }
+
+    .tex-peanutPowder {
+      background-color: #cf9f63;
+      background-image:
+        radial-gradient(circle at 25% 30%, #f0cfa0 1.4px, transparent 2.3px),
+        radial-gradient(circle at 60% 20%, #b07d42 1.2px, transparent 2px),
+        radial-gradient(circle at 75% 65%, #e6be85 1.5px, transparent 2.4px),
+        radial-gradient(circle at 30% 80%, #9c6c36 1.2px, transparent 2px),
+        radial-gradient(circle at 50% 50%, #f5dcb3 1px, transparent 1.8px);
+      background-size: 16px 16px;
     }
 
     /* 메인 작업 영역 */
@@ -335,7 +421,6 @@
       background: #e2d4c5;
     }
 
-    /* 레시피 패널 */
     .recipe-panel {
       align-items: stretch;
     }
@@ -508,16 +593,16 @@
 
   <script>
     const INGREDIENTS = [
-      { id: 'peanut', name: '땅콩소스', unit: '스푼', type: 'tray', color: '#c69357', texture: 'linear-gradient(160deg, #d7a66a, #b57f43)', savory: 4, spicy: 0, umami: 2 },
-      { id: 'soy', name: '간장', unit: '스푼', type: 'tray', color: '#3b2016', texture: 'linear-gradient(160deg, #4e2b1d, #24120c)', savory: 0, spicy: 0, umami: 4 },
-      { id: 'garlic', name: '다진 마늘', unit: '스푼', type: 'tray', color: '#efe5c6', texture: 'radial-gradient(circle at 30% 30%, #faf3dc, #dfcea0 60%, #cbb47e)', savory: 1, spicy: 2, umami: 2, particle: true },
-      { id: 'scallion', name: '다진 파', unit: '스푼', type: 'tray', color: '#589c43', texture: 'radial-gradient(circle at 40% 35%, #79bf61, #4a8a36 65%, #376c27)', savory: 1, spicy: 1, umami: 1, particle: true },
-      { id: 'chiliOil', name: '고추기름', unit: '스푼', type: 'tray', color: '#b8251e', texture: 'linear-gradient(160deg, #d63529, #8d1914)', savory: 1, spicy: 4, umami: 1 },
-      { id: 'oyster', name: '굴소스', unit: '스푼', type: 'tray', color: '#4c261c', texture: 'linear-gradient(160deg, #633325, #361811)', savory: 1, spicy: 0, umami: 4 },
-      { id: 'sesameOil', name: '참기름', unit: '스푼', type: 'tray', color: '#c48f29', texture: 'linear-gradient(160deg, #deb046, #9f6f18)', savory: 4, spicy: 0, umami: 1 },
-      { id: 'vinegar', name: '식초', unit: '스푼', type: 'tray', color: '#d7c290', texture: 'linear-gradient(160deg, #e7d8b3, #bea36d)', savory: 0, spicy: 0, umami: 2 },
-      { id: 'chiliPowder', name: '고춧가루', unit: '톡', type: 'shaker', color: '#c92f22', texture: 'radial-gradient(circle at 30% 30%, #e14234, #a31f16)', savory: 0, spicy: 4, umami: 1, particle: true },
-      { id: 'peanutPowder', name: '땅콩가루', unit: '톡', type: 'shaker', color: '#d6a96e', texture: 'radial-gradient(circle at 30% 30%, #e8c28c, #bd8c50)', savory: 4, spicy: 0, umami: 1, particle: true }
+      { id: 'peanut', name: '땅콩소스', unit: '스푼', type: 'tray', color: '#c69357', texClass: 'tex-peanut', savory: 4, spicy: 0, umami: 2 },
+      { id: 'soy', name: '간장', unit: '스푼', type: 'tray', color: '#3b2016', texClass: 'tex-soy', savory: 0, spicy: 0, umami: 4 },
+      { id: 'garlic', name: '다진 마늘', unit: '스푼', type: 'tray', color: '#efe5c6', texClass: 'tex-garlic', savory: 1, spicy: 2, umami: 2, particle: true },
+      { id: 'scallion', name: '다진 파', unit: '스푼', type: 'tray', color: '#589c43', texClass: 'tex-scallion', savory: 1, spicy: 1, umami: 1, particle: true },
+      { id: 'chiliOil', name: '고추기름', unit: '스푼', type: 'tray', color: '#b8251e', texClass: 'tex-chiliOil', savory: 1, spicy: 4, umami: 1 },
+      { id: 'oyster', name: '굴소스', unit: '스푼', type: 'tray', color: '#4c261c', texClass: 'tex-oyster', savory: 1, spicy: 0, umami: 4 },
+      { id: 'sesameOil', name: '참기름', unit: '스푼', type: 'tray', color: '#c48f29', texClass: 'tex-sesameOil', savory: 4, spicy: 0, umami: 1 },
+      { id: 'vinegar', name: '식초', unit: '스푼', type: 'tray', color: '#d7c290', texClass: 'tex-vinegar', savory: 0, spicy: 0, umami: 2 },
+      { id: 'chiliPowder', name: '고춧가루', unit: '톡', type: 'shaker', color: '#c92f22', texClass: 'tex-chiliPowder', savory: 0, spicy: 4, umami: 1, particle: true },
+      { id: 'peanutPowder', name: '땅콩가루', unit: '톡', type: 'shaker', color: '#d6a96e', texClass: 'tex-peanutPowder', savory: 4, spicy: 0, umami: 1, particle: true }
     ];
 
     const PRESETS = {
@@ -529,6 +614,13 @@
     const counts = {};
     const blobs = [];
     const particles = [];
+    const microSpecks = Array.from({ length: 120 }, () => ({
+      a: Math.random() * Math.PI * 2,
+      d: Math.sqrt(Math.random()) * 0.92,
+      r: 0.8 + Math.random() * 1.4,
+      light: Math.random() > 0.5
+    }));
+
     let mixProgress = 0;
     let swirlVelocity = 0;
     let isDragging = false;
@@ -587,7 +679,7 @@
           btn.innerHTML = `
             <div class="tray-container">
               <div class="ladle"></div>
-              <div class="tray-inner" style="background: ${ing.texture};">
+              <div class="tray-inner ${ing.texClass}">
                 <div class="tray-gloss"></div>
               </div>
             </div>
@@ -603,7 +695,7 @@
                 <span class="shaker-hole"></span>
               </div>
               <div class="shaker-body">
-                <div class="shaker-fill" style="background: ${ing.texture};"></div>
+                <div class="shaker-fill ${ing.texClass}"></div>
                 <div class="shaker-glass-shine"></div>
               </div>
             </div>
@@ -629,14 +721,14 @@
       const ny = Math.sin(angle) * dist;
 
       if (ing.particle) {
-        const count = id === 'garlic' || id === 'scallion' ? 14 : 20;
+        const count = id === 'garlic' || id === 'scallion' ? 16 : 24;
         for (let i = 0; i < count; i++) {
           const pa = Math.random() * Math.PI * 2;
-          const pd = Math.random() * 0.14;
+          const pd = Math.random() * 0.16;
           particles.push({
             nx: nx + Math.cos(pa) * pd,
             ny: ny + Math.sin(pa) * pd,
-            r: id === 'scallion' ? 3.5 + Math.random() * 2.5 : 1.8 + Math.random() * 2.2,
+            r: id === 'scallion' ? 3.5 + Math.random() * 2.5 : 1.6 + Math.random() * 2.2,
             color: ing.color,
             rot: Math.random() * Math.PI * 2,
             shape: id === 'scallion' ? 'ring' : 'dot'
@@ -753,7 +845,6 @@
       ctx.fillStyle = rimGrad;
       ctx.fill();
 
-      // 접시 내부
       const bowlGrad = ctx.createRadialGradient(cx, cy - innerR * 0.15, innerR * 0.1, cx, cy, innerR);
       bowlGrad.addColorStop(0, '#fffdfa');
       bowlGrad.addColorStop(0.85, '#f2eae0');
@@ -781,6 +872,9 @@
           p.ny = Math.sin(a) * r;
           p.rot += dt * 1.1;
         });
+        microSpecks.forEach(s => {
+          s.a += dt * 0.7;
+        });
         mixProgress = Math.min(1, mixProgress + Math.abs(dt) * 0.085);
         swirlVelocity *= 0.96;
       }
@@ -799,18 +893,30 @@
         if (mixProgress > 0.02 || blobs.length > 0) {
           const baseAlpha = Math.min(0.98, 0.22 + mixProgress * 0.78);
           const poolR = innerR * (0.45 + mixProgress * 0.51);
-          const darkColor = { r: blended.r * 0.78, g: blended.g * 0.78, b: blended.b * 0.78 };
-          const lightColor = { r: Math.min(255, blended.r * 1.14), g: Math.min(255, blended.g * 1.14), b: Math.min(255, blended.b * 1.14) };
+          const darkColor = { r: blended.r * 0.76, g: blended.g * 0.76, b: blended.b * 0.76 };
+          const lightColor = { r: Math.min(255, blended.r * 1.16), g: Math.min(255, blended.g * 1.16), b: Math.min(255, blended.b * 1.16) };
 
-          const sGrad = ctx.createRadialGradient(cx - poolR * 0.25, cy - poolR * 0.25, poolR * 0.1, cx, cy, poolR);
+          const sGrad = ctx.createRadialGradient(cx - poolR * 0.25, cy - poolR * 0.25, poolR * 0.08, cx, cy, poolR);
           sGrad.addColorStop(0, rgbToStr(lightColor, baseAlpha));
-          sGrad.addColorStop(0.7, rgbToStr(blended, baseAlpha));
+          sGrad.addColorStop(0.68, rgbToStr(blended, baseAlpha));
           sGrad.addColorStop(1, rgbToStr(darkColor, baseAlpha));
 
           ctx.beginPath();
           ctx.arc(cx, cy, poolR, 0, Math.PI * 2);
           ctx.fillStyle = sGrad;
           ctx.fill();
+
+          // 소스 내부의 미세한 질감 입자 (농도감 표현)
+          microSpecks.forEach(s => {
+            const sx = cx + Math.cos(s.a) * poolR * s.d;
+            const sy = cy + Math.sin(s.a) * poolR * s.d;
+            ctx.fillStyle = s.light
+              ? `rgba(255, 248, 232, ${0.11 * baseAlpha})`
+              : `rgba(35, 18, 10, ${0.12 * baseAlpha})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
         }
 
         // 섞기 전 묵직한 소스 덩어리 (섞일수록 자연스럽게 용해)
@@ -821,10 +927,10 @@
             const by = cy + b.ny * innerR;
             const br = b.nr * innerR * (0.65 + dissolve * 0.35);
 
-            const bGrad = ctx.createRadialGradient(bx - br * 0.25, by - br * 0.25, br * 0.1, bx, by, br);
-            bGrad.addColorStop(0, rgbToStr({ r: Math.min(255, b.color.r * 1.18), g: Math.min(255, b.color.g * 1.18), b: Math.min(255, b.color.b * 1.18) }, dissolve * 0.96));
-            bGrad.addColorStop(0.75, rgbToStr(b.color, dissolve * 0.94));
-            bGrad.addColorStop(1, rgbToStr({ r: b.color.r * 0.72, g: b.color.g * 0.72, b: b.color.b * 0.72 }, dissolve * 0.75));
+            const bGrad = ctx.createRadialGradient(bx - br * 0.25, by - br * 0.25, br * 0.08, bx, by, br);
+            bGrad.addColorStop(0, rgbToStr({ r: Math.min(255, b.color.r * 1.2), g: Math.min(255, b.color.g * 1.2), b: Math.min(255, b.color.b * 1.2) }, dissolve * 0.96));
+            bGrad.addColorStop(0.74, rgbToStr(b.color, dissolve * 0.94));
+            bGrad.addColorStop(1, rgbToStr({ r: b.color.r * 0.7, g: b.color.g * 0.7, b: b.color.b * 0.7 }, dissolve * 0.78));
 
             drawOrganicBlob(bx, by, br, b.lobes, b.rot, bGrad);
           });
@@ -838,7 +944,7 @@
           ctx.translate(px, py);
           ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
-          ctx.globalAlpha = 0.88;
+          ctx.globalAlpha = 0.9;
           if (p.shape === 'ring') {
             ctx.beginPath();
             ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.7, 0, 0, Math.PI * 2);
@@ -852,10 +958,10 @@
         });
 
         // 소스 표면 촉촉한 광택
-        if (mixProgress > 0.2) {
+        if (mixProgress > 0.18) {
           ctx.save();
           ctx.beginPath();
-          ctx.ellipse(cx - innerR * 0.22, cy - innerR * 0.24, innerR * 0.3, innerR * 0.12, -0.6, 0, Math.PI * 2);
+          ctx.ellipse(cx - innerR * 0.22, cy - innerR * 0.24, innerR * 0.32, innerR * 0.12, -0.6, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
           ctx.fill();
           ctx.restore();
