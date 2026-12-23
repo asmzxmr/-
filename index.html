@@ -889,8 +889,9 @@
 
         const blended = getBlendedColor();
 
-        // 섞인 단일 베이스 소스
-        if (mixProgress > 0.02 || blobs.length > 0) {
+                // 섞인 단일 베이스 소스
+        if (blobs.length > 0) {
+          
           const baseAlpha = Math.min(0.98, 0.22 + mixProgress * 0.78);
           const poolR = innerR * (0.45 + mixProgress * 0.51);
           const darkColor = { r: blended.r * 0.76, g: blended.g * 0.76, b: blended.b * 0.76 };
