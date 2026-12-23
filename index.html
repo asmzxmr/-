@@ -1,798 +1,942 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>나만의 하이디라오 셀프 소스바</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* 눈누(Noonnu) 이서윤체 웹폰트 적용 */
-        @font-face {
-            font-family: 'LeeSeoyun';
-            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');
-            font-weight: normal;
-            font-style: normal;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나만의 훠궈 소스바</title>
+  <style>
+    @font-face {
+      font-family: 'LeeSeoyun';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
 
-        :root {
-            --bg-cream: #FAF6F0;
-            --bg-card: #FFFFFF;
-            --accent-red: #9E2A2B;
-            --accent-red-dark: #781E1F;
-            --accent-gold: #D4A373;
-            --text-main: #33272A;
-            --text-muted: #6D5D6E;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'LeeSeoyun', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        * {
-            font-family: 'LeeSeoyun', sans-serif !important;
-            box-sizing: border-box;
-        }
+    :root {
+      --bg-cream: #f8f3eb;
+      --card-bg: #fffdf9;
+      --deep-red: #9b2226;
+      --deep-red-dark: #78171a;
+      --text-main: #332621;
+      --text-sub: #7a665d;
+      --border-soft: #e6dad0;
+    }
 
-        body {
-            background-color: var(--bg-cream);
-            background-image: radial-gradient(#E8DEC8 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: var(--text-main);
-            overflow-x: hidden;
-            margin: 0;
-        }
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px 32px;
+    }
 
-        /* 스테인리스 뷔페 트레이 (액상/페이스트/다진재료 8종) */
-        .steel-tray {
-            background: linear-gradient(145deg, #e6e9ec, #c8ced4);
-            border: 2px solid #b0b7be;
-            box-shadow:
-                inset 2px 2px 5px rgba(255, 255, 255, 0.8),
-                inset -2px -2px 5px rgba(0, 0, 0, 0.15),
-                0 6px 12px rgba(51, 39, 42, 0.1);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
+    .app-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
 
-        .steel-tray:hover {
-            transform: translateY(-3px);
-            box-shadow:
-                inset 2px 2px 5px rgba(255, 255, 255, 0.9),
-                inset -2px -2px 5px rgba(0, 0, 0, 0.15),
-                0 10px 18px rgba(158, 42, 43, 0.18);
-        }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
 
-        .steel-tray:active {
-            transform: translateY(1px) scale(0.97);
-        }
+    header h1 {
+      font-size: 2rem;
+      color: var(--deep-red);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
 
-        .tray-inner {
-            box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.28), inset -1px -1px 4px rgba(255, 255, 255, 0.4);
-        }
+    header p {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+    }
 
-        /* 유리 양념통 셰이커 (가루류 2종) */
-        .glass-shaker {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 242, 245, 0.72) 100%);
-            border: 2px solid #cbd5dc;
-            box-shadow:
-                0 8px 15px rgba(51, 39, 42, 0.12),
-                inset 2px 2px 6px rgba(255, 255, 255, 0.9),
-                inset -2px -2px 6px rgba(0, 0, 0, 0.08);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
+    /* 상단 뷔페 소스바 */
+    .sauce-bar-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(70, 40, 25, 0.06);
+    }
 
-        .glass-shaker:hover {
-            transform: translateY(-3px) rotate(2deg);
-            box-shadow: 0 12px 20px rgba(158, 42, 43, 0.18);
-        }
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--deep-red);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .glass-shaker:active {
-            transform: rotate(-14deg) translateY(3px) scale(0.96);
-        }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
 
-        .shaker-cap {
-            background: linear-gradient(90deg, #9aa4ac 0%, #e4e9ed 45%, #8f99a1 100%);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
+    .bar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
 
-        .shaker-holes {
-            background-image: radial-gradient(#333 1.5px, transparent 1.5px);
-            background-size: 6px 6px;
-        }
+    @media (max-width: 780px) {
+      .bar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
 
-        .steel-tray:active .ladle-svg {
-            transform: rotate(-18deg) translateY(-4px);
-        }
+    .ingredient-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 14px;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
 
-        .ladle-svg {
-            transition: transform 0.18s ease;
-            transform-origin: bottom right;
-        }
+    .ingredient-btn:hover {
+      background: #f5ede3;
+      transform: translateY(-2px);
+    }
 
-        /* 앞접시 믹싱 볼 입체감 */
-        .bowl-container {
-            box-shadow:
-                0 20px 35px rgba(60, 40, 35, 0.16),
-                0 6px 12px rgba(60, 40, 35, 0.1),
-                inset 0 4px 12px rgba(255, 255, 255, 0.9);
-            background: radial-gradient(circle at 30% 30%, #ffffff, #f2ede4 85%, #dcd3c4 100%);
-        }
+    .ingredient-btn:active {
+      transform: scale(0.95);
+    }
 
-        #sauceCanvas {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+    /* 스테인리스 뷔페 트레이 (8종) */
+    .tray-container {
+      width: 100%;
+      max-width: 128px;
+      height: 82px;
+      background: linear-gradient(145deg, #e7eaed, #bcc2c8);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.12);
+      position: relative;
+      border: 1px solid #aeb4ba;
+    }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1eae0;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #d4a373;
-            border-radius: 10px;
-        }
-    </style>
+    .tray-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.28);
+    }
+
+    .tray-gloss {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.38), transparent 55%);
+      pointer-events: none;
+    }
+
+    .ladle {
+      position: absolute;
+      right: 10px;
+      top: -8px;
+      width: 6px;
+      height: 46px;
+      background: linear-gradient(90deg, #f1f3f5, #adb5bd, #e9ecef);
+      border-radius: 4px;
+      transform: rotate(24deg);
+      box-shadow: 1px 2px 3px rgba(0,0,0,0.22);
+      z-index: 2;
+    }
+
+    .ladle::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: -8px;
+      width: 22px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #dee2e6, #868e96);
+      box-shadow: inset 0 2px 3px rgba(0,0,0,0.3);
+    }
+
+    /* 유리 양념통 셰이커 (가루 2종) */
+    .shaker-container {
+      width: 66px;
+      height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .shaker-cap {
+      width: 52px;
+      height: 20px;
+      background: linear-gradient(90deg, #cfd4da, #f8f9fa, #adb5bd);
+      border-radius: 10px 10px 3px 3px;
+      border: 1px solid #99a1a8;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    .shaker-hole {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #495057;
+    }
+
+    .shaker-body {
+      width: 58px;
+      height: 60px;
+      border-radius: 6px 6px 14px 14px;
+      background: rgba(255,255,255,0.55);
+      border: 2px solid rgba(200, 206, 212, 0.9);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .shaker-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 76%;
+    }
+
+    .shaker-glass-shine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.65), transparent);
+      pointer-events: none;
+    }
+
+    .ing-name {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .ing-unit {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    /* 메인 작업 영역 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(70, 40, 25, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .canvas-box {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .touch-guide {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: var(--deep-red);
+      background: #faecec;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--deep-red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--deep-red-dark);
+    }
+
+    .btn-secondary {
+      background: #ede3d8;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: #e2d4c5;
+    }
+
+    /* 레시피 패널 */
+    .recipe-panel {
+      align-items: stretch;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      background: #f5ede3;
+      border: 1px solid #dfd1c2;
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .preset-btn:hover {
+      background: #ebdccc;
+    }
+
+    .recipe-list {
+      list-style: none;
+      min-height: 150px;
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+
+    .recipe-empty {
+      color: var(--text-sub);
+      text-align: center;
+      padding: 48px 10px;
+      font-size: 1.05rem;
+    }
+
+    .recipe-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px;
+      border-bottom: 1px dashed #ece0d4;
+      font-size: 1.05rem;
+    }
+
+    .recipe-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    .balance-box {
+      background: #f8f2ea;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 8px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e3d6c8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-    <!-- 헤더 -->
-    <header class="w-full bg-[#9E2A2B] text-[#FAF6F0] shadow-md py-4 px-4 sm:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-[#FAF6F0] text-[#9E2A2B] flex items-center justify-center text-2xl font-bold shadow">
-                    撈
-                </div>
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">나만의 하이디라오 셀프 소스바</h1>
-                    <p class="text-xs sm:text-sm text-[#F5EBE0] opacity-90">원하는 소스를 클릭해 앞접시에 담고, 직접 섞어 황금 비율을 찾아보세요.</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 bg-[#781E1F] px-3 py-1.5 rounded-full text-sm border border-[#D4A373]/40">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span>소스바 오픈 중 (10종 완비)</span>
-            </div>
-        </div>
+<body>
+  <div class="app-wrap">
+    <header>
+      <h1>나만의 훠궈 소스바</h1>
+      <p>원하는 소스와 양념을 앞접시에 담고 직접 섞어보세요</p>
     </header>
 
-    <!-- 메인 영역 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex flex-col gap-6">
+    <section class="sauce-bar-card">
+      <div class="section-title">
+        <span>셀프 소스바</span>
+        <span class="section-sub">트레이 8종 / 양념통 2종</span>
+      </div>
+      <div class="bar-grid" id="sauceBarGrid"></div>
+    </section>
 
-        <!-- 1. 상단 뷔페식 소스바 (10종) -->
-        <section class="bg-[#FFFFFF]/95 rounded-3xl p-4 sm:p-6 shadow-lg border-2 border-[#E6DCD1]">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-dashed border-[#D4C5B9]">
-                <h2 class="text-xl sm:text-2xl font-bold text-[#9E2A2B]">
-                    셀프 소스 및 양념 코너
-                </h2>
-                <div class="flex items-center gap-3 text-xs sm:text-sm text-[#6D5D6E]">
-                    <span class="flex items-center gap-1.5 bg-[#EAECEE] px-2.5 py-1 rounded-full">
-                        <span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span> 스테인리스 트레이 (1스푼)
-                    </span>
-                    <span class="flex items-center gap-1.5 bg-[#F0F7FA] px-2.5 py-1 rounded-full border border-sky-100">
-                        <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span> 유리 양념통 (1톡)
-                    </span>
-                </div>
-            </div>
-
-            <div id="sauce-bar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-                <!-- JavaScript로 10가지 재료 렌더링 -->
-            </div>
-        </section>
-
-        <!-- 2. 중앙 믹싱 볼 & 3. 우측 레시피 현황 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- 중앙 믹싱 볼 -->
-            <section class="lg:col-span-7 bg-[#FFFFFF]/95 rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-[#E6DCD1] flex flex-col items-center">
-                <div class="w-full flex items-center justify-between mb-3">
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#33272A]">
-                        나의 소스볼 (앞접시)
-                    </h2>
-                    <span id="status-badge" class="text-xs sm:text-sm px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#D4A373] text-[#781E1F]">
-                        재료를 담아주세요
-                    </span>
-                </div>
-
-                <!-- 둥근 앞접시 Canvas -->
-                <div class="relative w-full max-w-[380px] aspect-square my-2 flex items-center justify-center">
-                    <div class="bowl-container w-full h-full rounded-full p-4 sm:p-5 flex items-center justify-center relative border border-[#E2D9CC]">
-                        <div class="absolute inset-2 rounded-full border border-dashed border-[#9E2A2B]/20 pointer-events-none"></div>
-                        <canvas id="sauceCanvas" class="w-full h-full rounded-full cursor-pointer shadow-inner bg-[#f9f6f0]"></canvas>
-
-                        <div id="empty-overlay" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6 transition-opacity duration-300">
-                            <p class="text-[#8A7968] text-lg sm:text-xl leading-snug">
-                                위 소스바에서 재료를 눌러<br>앞접시에 담아보세요.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 볼 하단 액션 버튼 -->
-                <div class="flex flex-wrap items-center justify-center gap-3 mt-4 w-full">
-                    <button id="mix-btn" type="button" class="flex-1 min-w-[160px] max-w-[240px] py-3.5 px-6 rounded-2xl bg-[#9E2A2B] hover:bg-[#781E1F] text-white text-lg sm:text-xl font-bold shadow-lg shadow-[#9E2A2B]/30 transition-all active:scale-95 flex items-center justify-center cursor-pointer">
-                        섞기
-                    </button>
-                    <button id="reset-btn" type="button" class="py-3.5 px-6 rounded-2xl bg-[#EFE9E1] hover:bg-[#E2D8CB] text-[#4A3E39] text-lg font-bold transition-all active:scale-95 border border-[#D4C5B9] cursor-pointer">
-                        초기화
-                    </button>
-                </div>
-
-                <!-- 터치 섞기 안내 문구 -->
-                <p id="mix-guide" class="text-sm sm:text-base text-[#781E1F] bg-[#FAF6F0] border border-[#D4A373]/70 px-4 py-1.5 rounded-full mt-3 text-center transition-all duration-300">
-                    볼을 직접 터치하거나 드래그해서 섞어주세요
-                </p>
-            </section>
-
-            <!-- 우측 레시피 현황 -->
-            <section class="lg:col-span-5 flex flex-col gap-5">
-
-                <!-- 인기 황금레시피 -->
-                <div class="bg-[#FFFFFF]/95 rounded-3xl p-5 shadow-lg border-2 border-[#E6DCD1]">
-                    <h3 class="text-lg sm:text-xl font-bold text-[#9E2A2B] mb-3">
-                        인기 황금레시피 자동 담기
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                        <button type="button" onclick="applyPreset('geonhee')" class="w-full text-left p-3 rounded-2xl bg-[#FAF6F0] hover:bg-[#F3E9DC] border border-[#E6DCD1] hover:border-[#D4A373] transition-all active:scale-95 flex items-center justify-between cursor-pointer group">
-                            <div>
-                                <div class="font-bold text-base sm:text-lg text-[#33272A] group-hover:text-[#9E2A2B]">고소한 건희소스</div>
-                                <div class="text-xs text-[#6D5D6E]">땅콩소스3 / 마늘1 / 파1 / 간장1 / 고추기름1 / 땅콩가루2</div>
-                            </div>
-                            <span class="text-sm bg-[#9E2A2B] text-white px-3 py-1 rounded-full shrink-0">담기</span>
-                        </button>
-                        <button type="button" onclick="applyPreset('mala')" class="w-full text-left p-3 rounded-2xl bg-[#FAF6F0] hover:bg-[#F3E9DC] border border-[#E6DCD1] hover:border-[#D4A373] transition-all active:scale-95 flex items-center justify-between cursor-pointer group">
-                            <div>
-                                <div class="font-bold text-base sm:text-lg text-[#33272A] group-hover:text-[#9E2A2B]">매콤 알싸 중독소스</div>
-                                <div class="text-xs text-[#6D5D6E]">고추기름2 / 마늘2 / 굴소스1 / 식초1 / 파1 / 고춧가루2</div>
-                            </div>
-                            <span class="text-sm bg-[#9E2A2B] text-white px-3 py-1 rounded-full shrink-0">담기</span>
-                        </button>
-                        <button type="button" onclick="applyPreset('clean')" class="w-full text-left p-3 rounded-2xl bg-[#FAF6F0] hover:bg-[#F3E9DC] border border-[#E6DCD1] hover:border-[#D4A373] transition-all active:scale-95 flex items-center justify-between cursor-pointer group">
-                            <div>
-                                <div class="font-bold text-base sm:text-lg text-[#33272A] group-hover:text-[#9E2A2B]">깔끔 담백 간장소스</div>
-                                <div class="text-xs text-[#6D5D6E]">간장2 / 식초1 / 참기름1 / 파2 / 마늘1 / 굴소스1</div>
-                            </div>
-                            <span class="text-sm bg-[#9E2A2B] text-white px-3 py-1 rounded-full shrink-0">담기</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 담은 재료 및 비율 -->
-                <div class="bg-[#FFFFFF]/95 rounded-3xl p-5 shadow-lg border-2 border-[#E6DCD1] flex-1 flex flex-col">
-                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-dashed border-[#D4C5B9]">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#33272A]">
-                            내가 넣은 재료 및 비율
-                        </h3>
-                        <span id="total-count" class="text-sm font-bold text-[#9E2A2B] bg-[#FAF6F0] px-2.5 py-0.5 rounded-full border border-[#D4A373]">
-                            총 0회
-                        </span>
-                    </div>
-
-                    <div id="recipe-list" class="flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1">
-                        <div class="text-center py-8 text-[#8A7968] text-base">
-                            아직 담긴 재료가 없어요.<br>맛있는 조합을 만들어 보세요.
-                        </div>
-                    </div>
-
-                    <!-- 맛 밸런스 바 -->
-                    <div class="mt-4 pt-3 border-t border-[#E6DCD1]">
-                        <div class="text-xs text-[#6D5D6E] mb-2 font-bold">예상 맛 밸런스</div>
-                        <div class="flex flex-col gap-1.5 text-xs">
-                            <div class="flex items-center gap-2">
-                                <span class="w-10">고소함</span>
-                                <div class="flex-1 h-2 bg-[#EFE9E1] rounded-full overflow-hidden">
-                                    <div id="bar-nutty" class="h-full bg-[#C68B59] transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-10">매콤함</span>
-                                <div class="flex-1 h-2 bg-[#EFE9E1] rounded-full overflow-hidden">
-                                    <div id="bar-spicy" class="h-full bg-[#B22222] transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-10">감칠맛</span>
-                                <div class="flex-1 h-2 bg-[#EFE9E1] rounded-full overflow-hidden">
-                                    <div id="bar-umami" class="h-full bg-[#5C4033] transition-all duration-300" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+    <main class="main-grid">
+      <section class="panel-card">
+        <div class="canvas-box">
+          <canvas id="bowlCanvas"></canvas>
         </div>
+        <div class="touch-guide">볼을 직접 터치하거나 드래그해서 섞어주세요</div>
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="mixBtn">섞기</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel-card recipe-panel">
+        <div class="section-title" style="width: 100%;">
+          <span>황금 레시피 자동 담기</span>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="preset-btn" data-preset="geonhee">고소한 건희소스</button>
+          <button type="button" class="preset-btn" data-preset="mala">매콤 알싸 소스</button>
+          <button type="button" class="preset-btn" data-preset="clean">깔끔 담백 간장소스</button>
+        </div>
+
+        <div class="section-title" style="width: 100%;">
+          <span>담은 재료 현황</span>
+        </div>
+        <ul class="recipe-list" id="recipeList">
+          <li class="recipe-empty">위 소스바에서 재료를 눌러 담아주세요</li>
+        </ul>
+
+        <div class="balance-box">
+          <div class="bar-row">
+            <div class="bar-label"><span>고소함</span><span id="valSavory">0%</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barSavory" style="background:#c48a47;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>매콤함</span><span id="valSpicy">0%</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barSpicy" style="background:#b52626;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>감칠맛</span><span id="valUmami">0%</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barUmami" style="background:#6d4c3d;"></div></div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
 
-    <!-- 토스트 알림 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#33272A] text-[#FAF6F0] px-5 py-2.5 rounded-full shadow-xl text-base pointer-events-none opacity-0 transition-opacity duration-300 z-50">
-        <span id="toast-msg">알림</span>
-    </div>
+  <script>
+    const INGREDIENTS = [
+      { id: 'peanut', name: '땅콩소스', unit: '스푼', type: 'tray', color: '#c69357', texture: 'linear-gradient(160deg, #d7a66a, #b57f43)', savory: 4, spicy: 0, umami: 2 },
+      { id: 'soy', name: '간장', unit: '스푼', type: 'tray', color: '#3b2016', texture: 'linear-gradient(160deg, #4e2b1d, #24120c)', savory: 0, spicy: 0, umami: 4 },
+      { id: 'garlic', name: '다진 마늘', unit: '스푼', type: 'tray', color: '#efe5c6', texture: 'radial-gradient(circle at 30% 30%, #faf3dc, #dfcea0 60%, #cbb47e)', savory: 1, spicy: 2, umami: 2, particle: true },
+      { id: 'scallion', name: '다진 파', unit: '스푼', type: 'tray', color: '#589c43', texture: 'radial-gradient(circle at 40% 35%, #79bf61, #4a8a36 65%, #376c27)', savory: 1, spicy: 1, umami: 1, particle: true },
+      { id: 'chiliOil', name: '고추기름', unit: '스푼', type: 'tray', color: '#b8251e', texture: 'linear-gradient(160deg, #d63529, #8d1914)', savory: 1, spicy: 4, umami: 1 },
+      { id: 'oyster', name: '굴소스', unit: '스푼', type: 'tray', color: '#4c261c', texture: 'linear-gradient(160deg, #633325, #361811)', savory: 1, spicy: 0, umami: 4 },
+      { id: 'sesameOil', name: '참기름', unit: '스푼', type: 'tray', color: '#c48f29', texture: 'linear-gradient(160deg, #deb046, #9f6f18)', savory: 4, spicy: 0, umami: 1 },
+      { id: 'vinegar', name: '식초', unit: '스푼', type: 'tray', color: '#d7c290', texture: 'linear-gradient(160deg, #e7d8b3, #bea36d)', savory: 0, spicy: 0, umami: 2 },
+      { id: 'chiliPowder', name: '고춧가루', unit: '톡', type: 'shaker', color: '#c92f22', texture: 'radial-gradient(circle at 30% 30%, #e14234, #a31f16)', savory: 0, spicy: 4, umami: 1, particle: true },
+      { id: 'peanutPowder', name: '땅콩가루', unit: '톡', type: 'shaker', color: '#d6a96e', texture: 'radial-gradient(circle at 30% 30%, #e8c28c, #bd8c50)', savory: 4, spicy: 0, umami: 1, particle: true }
+    ];
 
-    <script>
-        // 10가지 재료 정의 (스테인리스 트레이 8종 + 유리 양념통 2종)
-        const INGREDIENTS = [
-            {
-                id: 'peanut_sauce', name: '땅콩소스', type: 'tray', unit: '스푼',
-                color: '#C68B59', secondaryColor: '#A96E3D', texture: 'creamy',
-                taste: { nutty: 3, spicy: 0, umami: 1 }, desc: '고소하고 진한 베이스'
-            },
-            {
-                id: 'soy_sauce', name: '간장', type: 'tray', unit: '스푼',
-                color: '#3B2314', secondaryColor: '#241309', texture: 'liquid',
-                taste: { nutty: 0, spicy: 0, umami: 3 }, desc: '깔끔한 짭조름함'
-            },
-            {
-                id: 'garlic', name: '다진 마늘', type: 'tray', unit: '스푼',
-                color: '#F3E5AB', secondaryColor: '#D6BF6E', texture: 'chunky',
-                taste: { nutty: 0, spicy: 1, umami: 2 }, desc: '알싸한 한국인의 필수템'
-            },
-            {
-                id: 'scallion', name: '다진 파', type: 'tray', unit: '스푼',
-                color: '#4F772D', secondaryColor: '#90A955', texture: 'chunky',
-                taste: { nutty: 0, spicy: 0.5, umami: 1.5 }, desc: '상큼하고 아삭한 향'
-            },
-            {
-                id: 'chili_oil', name: '고추기름', type: 'tray', unit: '스푼',
-                color: '#B22222', secondaryColor: '#8B0000', texture: 'oil',
-                taste: { nutty: 0.5, spicy: 3, umami: 0.5 }, desc: '칼칼하고 매콤한 풍미'
-            },
-            {
-                id: 'oyster_sauce', name: '굴소스', type: 'tray', unit: '스푼',
-                color: '#4A2C2A', secondaryColor: '#2E1A18', texture: 'creamy',
-                taste: { nutty: 0, spicy: 0, umami: 3.5 }, desc: '깊고 진한 감칠맛'
-            },
-            {
-                id: 'sesame_oil', name: '참기름', type: 'tray', unit: '스푼',
-                color: '#D4A017', secondaryColor: '#B8860B', texture: 'oil',
-                taste: { nutty: 2.5, spicy: 0, umami: 0.5 }, desc: '입안 가득 퍼지는 고소함'
-            },
-            {
-                id: 'vinegar', name: '식초', type: 'tray', unit: '스푼',
-                color: '#E6D5A8', secondaryColor: '#CBB67E', texture: 'liquid',
-                taste: { nutty: 0, spicy: 0, umami: 1.5 }, desc: '느끼함을 잡는 새콤함'
-            },
-            {
-                id: 'chili_powder', name: '고춧가루', type: 'shaker', unit: '톡',
-                color: '#C0392B', secondaryColor: '#922B21', texture: 'powder',
-                taste: { nutty: 0, spicy: 2.5, umami: 0.5 }, desc: '화끈한 붉은 가루'
-            },
-            {
-                id: 'peanut_powder', name: '땅콩가루', type: 'shaker', unit: '톡',
-                color: '#D2A679', secondaryColor: '#B38252', texture: 'powder',
-                taste: { nutty: 2.5, spicy: 0, umami: 0.5 }, desc: '톡톡 뿌리는 고소한 가루'
-            }
-        ];
+    const PRESETS = {
+      geonhee: { peanut: 2, chiliOil: 1, garlic: 1, scallion: 1, peanutPowder: 2, sesameOil: 1, soy: 1 },
+      mala: { chiliOil: 2, chiliPowder: 2, garlic: 2, scallion: 1, soy: 1, vinegar: 1, oyster: 1 },
+      clean: { soy: 2, vinegar: 1, garlic: 1, scallion: 2, sesameOil: 1 }
+    };
 
-        // 인기 황금레시피 프리셋
-        const PRESETS = {
-            geonhee: {
-                title: '고소한 건희소스',
-                items: { peanut_sauce: 3, garlic: 1, scallion: 1, soy_sauce: 1, chili_oil: 1, peanut_powder: 2 }
-            },
-            mala: {
-                title: '매콤 알싸 중독소스',
-                items: { chili_oil: 2, garlic: 2, oyster_sauce: 1, vinegar: 1, scallion: 1, chili_powder: 2 }
-            },
-            clean: {
-                title: '깔끔 담백 간장소스',
-                items: { soy_sauce: 2, vinegar: 1, sesame_oil: 1, scallion: 2, garlic: 1, oyster_sauce: 1 }
-            }
-        };
+    const counts = {};
+    const blobs = [];
+    const particles = [];
+    let mixProgress = 0;
+    let swirlVelocity = 0;
+    let isDragging = false;
+    let lastAngle = 0;
 
-        // 상태 변수 (모든 좌표는 볼 중심 기준 정규화 상대 좌표 nx, ny ∈ [-1, 1])
-        let addedCounts = {};
-        let blobs = [];        // 국자로 뜬 묵직한 소스 웅덩이
-        let particles = [];    // 다진 마늘, 파, 가루 입자
-        let fallingDrops = []; // 볼로 떨어지는 모션
-        let stirTrail = [];    // 터치/드래그 궤적
+    const canvas = document.getElementById('bowlCanvas');
+    const ctx = canvas.getContext('2d');
+    let dpr = window.devicePixelRatio || 1;
+    let size = 360;
 
-        let swirlVelocity = 0;
-        let globalAngle = 0;
-        let mixProgress = 0;   // 0(안 섞임) ~ 1(완벽한 단일 소스)
-        let blendedColor = { r: 249, g: 246, b: 240 };
-        let isStirring = false;
-        let lastPointer = null;
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const n = parseInt(clean, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
 
-        // Canvas 초기화
-        const canvas = document.getElementById('sauceCanvas');
-        const ctx = canvas.getContext('2d');
-        let canvasSize = 320;
-        let centerX = 160;
-        let centerY = 160;
-        let bowlRadius = 160;
+    function rgbToStr(c, a = 1) {
+      return `rgba(${Math.round(c.r)}, ${Math.round(c.g)}, ${Math.round(c.b)}, ${a})`;
+    }
 
-        function resizeCanvas() {
-            const rect = canvas.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            const newSize = Math.max(200, Math.min(rect.width, rect.height) || 320);
+    function getBlendedColor() {
+      let total = 0, r = 0, g = 0, b = 0;
+      for (const ing of INGREDIENTS) {
+        const cnt = counts[ing.id] || 0;
+        if (cnt > 0) {
+          const w = ing.particle ? cnt * 0.45 : cnt;
+          const rgb = hexToRgb(ing.color);
+          r += rgb.r * w;
+          g += rgb.g * w;
+          b += rgb.b * w;
+          total += w;
+        }
+      }
+      if (total === 0) return { r: 235, g: 226, b: 214 };
+      return { r: r / total, g: g / total, b: b / total };
+    }
 
-            canvasSize = newSize;
-            canvas.width = canvasSize * dpr;
-            canvas.height = canvasSize * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            centerX = canvasSize / 2;
-            centerY = canvasSize / 2;
-            bowlRadius = canvasSize / 2;
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      size = Math.max(220, Math.floor(rect.width));
+      dpr = window.devicePixelRatio || 1;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function renderSauceBar() {
+      const grid = document.getElementById('sauceBarGrid');
+      grid.innerHTML = '';
+      INGREDIENTS.forEach(ing => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ingredient-btn';
+
+        if (ing.type === 'tray') {
+          btn.innerHTML = `
+            <div class="tray-container">
+              <div class="ladle"></div>
+              <div class="tray-inner" style="background: ${ing.texture};">
+                <div class="tray-gloss"></div>
+              </div>
+            </div>
+            <div class="ing-name">${ing.name}</div>
+            <div class="ing-unit">1${ing.unit}</div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <div class="shaker-container">
+              <div class="shaker-cap">
+                <span class="shaker-hole"></span>
+                <span class="shaker-hole"></span>
+                <span class="shaker-hole"></span>
+              </div>
+              <div class="shaker-body">
+                <div class="shaker-fill" style="background: ${ing.texture};"></div>
+                <div class="shaker-glass-shine"></div>
+              </div>
+            </div>
+            <div class="ing-name">${ing.name}</div>
+            <div class="ing-unit">1${ing.unit}</div>
+          `;
         }
 
-        function hexToRgb(hex) {
-            const res = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-            return res ? {
-                r: parseInt(res[1], 16),
-                g: parseInt(res[2], 16),
-                b: parseInt(res[3], 16)
-            } : { r: 200, g: 200, b: 200 };
+        btn.addEventListener('click', () => addIngredient(ing.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function addIngredient(id) {
+      const ing = INGREDIENTS.find(x => x.id === id);
+      if (!ing) return;
+
+      counts[id] = (counts[id] || 0) + 1;
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 0.08 + Math.random() * 0.32;
+      const nx = Math.cos(angle) * dist;
+      const ny = Math.sin(angle) * dist;
+
+      if (ing.particle) {
+        const count = id === 'garlic' || id === 'scallion' ? 14 : 20;
+        for (let i = 0; i < count; i++) {
+          const pa = Math.random() * Math.PI * 2;
+          const pd = Math.random() * 0.14;
+          particles.push({
+            nx: nx + Math.cos(pa) * pd,
+            ny: ny + Math.sin(pa) * pd,
+            r: id === 'scallion' ? 3.5 + Math.random() * 2.5 : 1.8 + Math.random() * 2.2,
+            color: ing.color,
+            rot: Math.random() * Math.PI * 2,
+            shape: id === 'scallion' ? 'ring' : 'dot'
+          });
+        }
+      } else {
+        const lobes = [];
+        for (let i = 0; i < 8; i++) {
+          lobes.push(0.84 + Math.random() * 0.28);
+        }
+        blobs.push({
+          nx,
+          ny,
+          nr: 0.22 + Math.random() * 0.07,
+          color: hexToRgb(ing.color),
+          lobes,
+          rot: Math.random() * Math.PI * 2
+        });
+      }
+
+      if (mixProgress > 0.25) {
+        mixProgress = Math.max(0.15, mixProgress - 0.18);
+      }
+
+      updateUI();
+    }
+
+    function updateUI() {
+      const list = document.getElementById('recipeList');
+      const entries = INGREDIENTS.filter(i => (counts[i.id] || 0) > 0);
+
+      if (entries.length === 0) {
+        list.innerHTML = '<li class="recipe-empty">위 소스바에서 재료를 눌러 담아주세요</li>';
+      } else {
+        list.innerHTML = entries.map(ing => `
+          <li class="recipe-item">
+            <div class="item-left">
+              <span class="color-dot" style="background:${ing.color};"></span>
+              <span>${ing.name}</span>
+            </div>
+            <strong>${counts[ing.id]}${ing.unit}</strong>
+          </li>
+        `).join('');
+      }
+
+      let savory = 0, spicy = 0, umami = 0;
+      entries.forEach(ing => {
+        const c = counts[ing.id];
+        savory += ing.savory * c;
+        spicy += ing.spicy * c;
+        umami += ing.umami * c;
+      });
+      const sum = savory + spicy + umami;
+      const pSav = sum ? Math.round((savory / sum) * 100) : 0;
+      const pSpi = sum ? Math.round((spicy / sum) * 100) : 0;
+      const pUma = sum ? Math.round((umami / sum) * 100) : 0;
+
+      document.getElementById('valSavory').textContent = pSav + '%';
+      document.getElementById('valSpicy').textContent = pSpi + '%';
+      document.getElementById('valUmami').textContent = pUma + '%';
+      document.getElementById('barSavory').style.width = pSav + '%';
+      document.getElementById('barSpicy').style.width = pSpi + '%';
+      document.getElementById('barUmami').style.width = pUma + '%';
+    }
+
+    function drawOrganicBlob(cx, cy, r, lobes, rot, fillStyle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      const step = (Math.PI * 2) / lobes.length;
+      for (let i = 0; i <= lobes.length; i++) {
+        const idx = i % lobes.length;
+        const a = idx * step;
+        const rad = r * lobes[idx];
+        const x = Math.cos(a) * rad;
+        const y = Math.sin(a) * rad;
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          const prevIdx = (idx - 1 + lobes.length) % lobes.length;
+          const pa = prevIdx * step + step * 0.5;
+          const pr = r * ((lobes[prevIdx] + lobes[idx]) * 0.52);
+          ctx.quadraticCurveTo(Math.cos(pa) * pr, Math.sin(pa) * pr, x, y);
+        }
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size * 0.45;
+      const innerR = size * 0.37;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // 접시 그림자 및 테두리
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy + 6, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(70, 40, 25, 0.14)';
+      ctx.fill();
+
+      const rimGrad = ctx.createRadialGradient(cx - outerR * 0.25, cy - outerR * 0.25, innerR * 0.8, cx, cy, outerR);
+      rimGrad.addColorStop(0, '#fffdf9');
+      rimGrad.addColorStop(0.75, '#efe5d8');
+      rimGrad.addColorStop(1, '#d8c9b8');
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = rimGrad;
+      ctx.fill();
+
+      // 접시 내부
+      const bowlGrad = ctx.createRadialGradient(cx, cy - innerR * 0.15, innerR * 0.1, cx, cy, innerR);
+      bowlGrad.addColorStop(0, '#fffdfa');
+      bowlGrad.addColorStop(0.85, '#f2eae0');
+      bowlGrad.addColorStop(1, '#e0d3c3');
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      ctx.fillStyle = bowlGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // 소용돌이 물리 업데이트
+      if (Math.abs(swirlVelocity) > 0.001) {
+        const dt = swirlVelocity;
+        blobs.forEach(b => {
+          const r = Math.hypot(b.nx, b.ny);
+          const a = Math.atan2(b.ny, b.nx) + dt * (1.2 - Math.min(0.6, r));
+          b.nx = Math.cos(a) * r * 0.992;
+          b.ny = Math.sin(a) * r * 0.992;
+          b.rot += dt * 0.9;
+        });
+        particles.forEach(p => {
+          const r = Math.hypot(p.nx, p.ny);
+          const a = Math.atan2(p.ny, p.nx) + dt * (1.4 - Math.min(0.7, r * 0.6));
+          p.nx = Math.cos(a) * r;
+          p.ny = Math.sin(a) * r;
+          p.rot += dt * 1.1;
+        });
+        mixProgress = Math.min(1, mixProgress + Math.abs(dt) * 0.085);
+        swirlVelocity *= 0.96;
+      }
+
+      const hasSauce = blobs.length > 0 || particles.length > 0;
+
+      if (hasSauce) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR - 4, 0, Math.PI * 2);
+        ctx.clip();
+
+        const blended = getBlendedColor();
+
+        // 섞인 단일 베이스 소스
+        if (mixProgress > 0.02 || blobs.length > 0) {
+          const baseAlpha = Math.min(0.98, 0.22 + mixProgress * 0.78);
+          const poolR = innerR * (0.45 + mixProgress * 0.51);
+          const darkColor = { r: blended.r * 0.78, g: blended.g * 0.78, b: blended.b * 0.78 };
+          const lightColor = { r: Math.min(255, blended.r * 1.14), g: Math.min(255, blended.g * 1.14), b: Math.min(255, blended.b * 1.14) };
+
+          const sGrad = ctx.createRadialGradient(cx - poolR * 0.25, cy - poolR * 0.25, poolR * 0.1, cx, cy, poolR);
+          sGrad.addColorStop(0, rgbToStr(lightColor, baseAlpha));
+          sGrad.addColorStop(0.7, rgbToStr(blended, baseAlpha));
+          sGrad.addColorStop(1, rgbToStr(darkColor, baseAlpha));
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, poolR, 0, Math.PI * 2);
+          ctx.fillStyle = sGrad;
+          ctx.fill();
         }
 
-        function lerp(a, b, t) {
-            return a + (b - a) * t;
+        // 섞기 전 묵직한 소스 덩어리 (섞일수록 자연스럽게 용해)
+        const dissolve = Math.pow(Math.max(0, 1 - mixProgress), 1.45);
+        if (dissolve > 0.03) {
+          blobs.forEach(b => {
+            const bx = cx + b.nx * innerR;
+            const by = cy + b.ny * innerR;
+            const br = b.nr * innerR * (0.65 + dissolve * 0.35);
+
+            const bGrad = ctx.createRadialGradient(bx - br * 0.25, by - br * 0.25, br * 0.1, bx, by, br);
+            bGrad.addColorStop(0, rgbToStr({ r: Math.min(255, b.color.r * 1.18), g: Math.min(255, b.color.g * 1.18), b: Math.min(255, b.color.b * 1.18) }, dissolve * 0.96));
+            bGrad.addColorStop(0.75, rgbToStr(b.color, dissolve * 0.94));
+            bGrad.addColorStop(1, rgbToStr({ r: b.color.r * 0.72, g: b.color.g * 0.72, b: b.color.b * 0.72 }, dissolve * 0.75));
+
+            drawOrganicBlob(bx, by, br, b.lobes, b.rot, bGrad);
+          });
         }
 
-        function clampNormalized(obj, maxDist) {
-            const d = Math.hypot(obj.nx, obj.ny);
-            if (d > maxDist) {
-                const ang = Math.atan2(obj.ny, obj.nx);
-                obj.nx = Math.cos(ang) * maxDist;
-                obj.ny = Math.sin(ang) * maxDist;
-            }
-        }
-
-        // 상단 뷔페식 소스바 렌더링
-        function renderSauceBar() {
-            const grid = document.getElementById('sauce-bar-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-
-            INGREDIENTS.forEach(ing => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.addEventListener('click', () => addIngredient(ing.id));
-                btn.className = 'flex flex-col items-center justify-between p-2.5 sm:p-3 rounded-2xl cursor-pointer relative group select-none focus:outline-none';
-
-                if (ing.type === 'tray') {
-                    btn.className += ' steel-tray';
-                    let textureStyle = `background: radial-gradient(circle at 35% 35%, ${ing.color}, ${ing.secondaryColor});`;
-                    if (ing.id === 'garlic') {
-                        textureStyle = `background: radial-gradient(${ing.secondaryColor} 22%, ${ing.color} 24%); background-size: 9px 9px; background-color: ${ing.color};`;
-                    } else if (ing.id === 'scallion') {
-                        textureStyle = `background: repeating-radial-gradient(circle at 0 0, ${ing.color}, ${ing.secondaryColor} 6px, ${ing.color} 10px);`;
-                    }
-
-                    btn.innerHTML = `
-                        <div class="w-full flex justify-between items-center mb-1.5 px-0.5">
-                            <span class="text-[11px] font-bold text-slate-600 bg-white/80 px-1.5 py-0.5 rounded">트레이</span>
-                            <span class="text-[11px] text-[#9E2A2B] font-bold">+1스푼</span>
-                        </div>
-                        <div class="w-full h-16 sm:h-20 rounded-xl tray-inner relative overflow-hidden border border-slate-500/40" style="${textureStyle}">
-                            <div class="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-black/20 pointer-events-none"></div>
-                            <svg class="ladle-svg absolute -top-2 -right-2 w-12 h-12 drop-shadow-md" viewBox="0 0 60 60" fill="none">
-                                <line x1="52" y1="6" x2="26" y2="34" stroke="#d0d7de" stroke-width="5" stroke-linecap="round"/>
-                                <line x1="52" y1="6" x2="26" y2="34" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-                                <ellipse cx="22" cy="38" rx="11" ry="8" transform="rotate(-35 22 38)" fill="#bcc4cc" stroke="#8c96a0" stroke-width="1.5"/>
-                                <ellipse cx="22" cy="38" rx="8" ry="5" transform="rotate(-35 22 38)" fill="${ing.color}" opacity="0.9"/>
-                            </svg>
-                        </div>
-                        <div class="mt-2 text-center w-full">
-                            <div class="text-base sm:text-lg font-bold text-[#33272A] leading-tight">${ing.name}</div>
-                            <div class="text-[11px] text-[#6D5D6E] truncate">${ing.desc}</div>
-                        </div>
-                    `;
-                } else {
-                    btn.className += ' glass-shaker';
-                    btn.innerHTML = `
-                        <div class="w-full flex justify-between items-center mb-1 px-0.5">
-                            <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">양념통</span>
-                            <span class="text-[11px] text-[#9E2A2B] font-bold">+1톡</span>
-                        </div>
-                        <div class="relative w-14 sm:w-16 h-16 sm:h-20 mx-auto flex flex-col items-center justify-end">
-                            <div class="w-11 sm:w-12 h-5 rounded-t-lg shaker-cap border border-slate-500/40 relative flex items-center justify-center z-10">
-                                <div class="w-7 h-2.5 shaker-holes opacity-75"></div>
-                            </div>
-                            <div class="w-12 sm:w-14 h-1.5 bg-white/90 border-x border-slate-300"></div>
-                            <div class="w-14 sm:w-16 h-11 sm:h-14 rounded-b-xl rounded-t-sm border-2 border-white/90 shadow-inner relative overflow-hidden bg-white/50">
-                                <div class="absolute bottom-0 inset-x-0 h-[78%]" style="background: radial-gradient(${ing.secondaryColor} 18%, ${ing.color} 22%); background-size: 6px 6px; background-color: ${ing.color};"></div>
-                                <div class="absolute inset-y-0 left-1.5 w-2 bg-white/45 rounded-full"></div>
-                            </div>
-                        </div>
-                        <div class="mt-2 text-center w-full">
-                            <div class="text-base sm:text-lg font-bold text-[#33272A] leading-tight">${ing.name}</div>
-                            <div class="text-[11px] text-[#6D5D6E] truncate">${ing.desc}</div>
-                        </div>
-                    `;
-                }
-                grid.appendChild(btn);
-            });
-        }
-
-        // 재료 담기
-        function addIngredient(id, silent = false) {
-            const ing = INGREDIENTS.find(i => i.id === id);
-            if (!ing) return;
-
-            addedCounts[id] = (addedCounts[id] || 0) + 1;
-            document.getElementById('empty-overlay').style.opacity = '0';
-            document.getElementById('status-badge').textContent = '볼을 터치해 섞어보세요';
-
-            const angle = Math.random() * Math.PI * 2;
-            const dist = 0.08 + Math.random() * 0.36;
-            const nx = Math.cos(angle) * dist;
-            const ny = Math.sin(angle) * dist;
-
-            fallingDrops.push({ nx, ny, ing, progress: 0 });
-
-            if (ing.texture === 'liquid' || ing.texture === 'creamy' || ing.texture === 'oil') {
-                const isOil = ing.texture === 'oil';
-                const nr = ing.texture === 'creamy' ? 0.32 : 0.36;
-                const lobes = [];
-                for (let i = 0; i < 8; i++) {
-                    lobes.push(0.86 + Math.random() * 0.24);
-                }
-
-                blobs.push({
-                    id: ing.id,
-                    isOil: isOil,
-                    isCreamy: ing.texture === 'creamy',
-                    color: hexToRgb(ing.color),
-                    secondary: hexToRgb(ing.secondaryColor),
-                    nx: nx,
-                    ny: ny,
-                    nr: nr,
-                    opacity: ing.texture === 'creamy' ? 0.96 : (isOil ? 0.86 : 0.90),
-                    angle: Math.random() * Math.PI * 2,
-                    lobes: lobes
-                });
-            } else {
-                // 소복하게 모인 덩어리(Mound/Heap)로 안착
-                const count = ing.texture === 'powder' ? 40 : 24;
-                for (let i = 0; i < count; i++) {
-                    const pAngle = Math.random() * Math.PI * 2;
-                    const pDist = Math.pow(Math.random(), 1.55) * 0.16;
-                    particles.push({
-                        nx: nx + Math.cos(pAngle) * pDist,
-                        ny: ny + Math.sin(pAngle) * pDist,
-                        nr: ing.texture === 'powder' ? (0.011 + Math.random() * 0.01) : (0.022 + Math.random() * 0.018),
-                        color: i % 3 === 0 ? ing.secondaryColor : ing.color,
-                        type: ing.id,
-                        rot: Math.random() * Math.PI * 2
-                    });
-                }
-            }
-
-            updateBlendedColor();
-            updateRecipeUI();
-
-            if (!silent) {
-                showToast(`${ing.name} +1${ing.unit} 담았습니다`);
-            }
-        }
-
-        // 모든 재료의 가중 평균 색상 계산 (완벽한 단일 베이스 컬러)
-        function updateBlendedColor() {
-            const entries = Object.entries(addedCounts).filter(([, c]) => c > 0);
-            if (entries.length === 0) return;
-
-            let r = 0, g = 0, b = 0, totalWeight = 0;
-            entries.forEach(([id, count]) => {
-                const ing = INGREDIENTS.find(i => i.id === id);
-                if (!ing) return;
-                const rgb = hexToRgb(ing.color);
-                const textureWeight =
-                    ing.texture === 'creamy' ? 1.5 :
-                    ing.texture === 'liquid' ? 1.2 :
-                    ing.texture === 'oil' ? 1.0 :
-                    ing.texture === 'chunky' ? 0.55 : 0.45;
-                const weight = count * textureWeight;
-                r += rgb.r * weight;
-                g += rgb.g * weight;
-                b += rgb.b * weight;
-                totalWeight += weight;
-            });
-
-            if (totalWeight > 0) {
-                blendedColor = {
-                    r: Math.round(r / totalWeight),
-                    g: Math.round(g / totalWeight),
-                    b: Math.round(b / totalWeight)
-                };
-            }
-        }
-
-        // 섞기 버튼 클릭
-        function triggerMix() {
-            if (Object.keys(addedCounts).length === 0) {
-                showToast('먼저 재료를 하나 이상 담아주세요');
-                return;
-            }
-            swirlVelocity = Math.min(swirlVelocity + 0.18, 0.34);
-            mixProgress = Math.min(1, mixProgress + 0.16);
-            document.getElementById('status-badge').textContent = mixProgress > 0.88 ? '고르게 섞였습니다' : '섞는 중...';
-
-            const guide = document.getElementById('mix-guide');
-            guide.classList.add('bg-[#9E2A2B]', 'text-white');
-            guide.classList.remove('bg-[#FAF6F0]', 'text-[#781E1F]');
-            setTimeout(() => {
-                guide.classList.remove('bg-[#9E2A2B]', 'text-white');
-                guide.classList.add('bg-[#FAF6F0]', 'text-[#781E1F]');
-            }, 800);
-        }
-
-        // 직접 터치/드래그 섞기
-        function handleStirMove(clientX, clientY) {
-            if (Object.keys(addedCounts).length === 0) return;
-            const rect = canvas.getBoundingClientRect();
-            const px = clientX - rect.left;
-            const py = clientY - rect.top;
-
-            if (lastPointer) {
-                const dx = px - lastPointer.x;
-                const dy = py - lastPointer.y;
-                const speed = Math.hypot(dx, dy);
-
-                if (speed > 1.5) {
-                    const ndx = dx / bowlRadius;
-                    const ndy = dy / bowlRadius;
-                    const nx = (px - centerX) / bowlRadius;
-                    const ny = (py - centerY) / bowlRadius;
-
-                    const torque = (nx * ndy - ny * ndx);
-                    const dir = torque >= 0 ? 1 : -1;
-
-                    swirlVelocity = Math.min(Math.max(swirlVelocity + Math.min(speed * 0.0025, 0.045), 0.05), 0.32);
-                    mixProgress = Math.min(1, mixProgress + Math.min(speed * 0.0022, 0.03));
-                    document.getElementById('status-badge').textContent = mixProgress > 0.88 ? '고르게 섞였습니다' : '섞는 중...';
-
-                    stirTrail.push({ nx, ny, life: 1 });
-
-                    blobs.forEach(b => {
-                        const dist = Math.hypot(b.nx - nx, b.ny - ny);
-                        if (dist < 0.75) {
-                            const f = (1 - dist / 0.75) * 0.28;
-                            b.nx += ndx * f;
-                            b.ny += ndy * f;
-                            b.angle += dir * f * 0.6;
-                        }
-                    });
-
-                    particles.forEach(p => {
-                        const dist = Math.hypot(p.nx - nx, p.ny - ny);
-                        if (dist < 0.55) {
-                            const f = (1 - dist / 0.55) * 0.5;
-                            p.nx += ndx * f;
-                            p.ny += ndy * f;
-                            p.rot += dir * 0.16;
-                        }
-                    });
-                }
-            }
-            lastPointer = { x: px, y: py };
-        }
-
-        // 황금레시피 자동 담기
-        function applyPreset(key) {
-            const preset = PRESETS[key];
-            if (!preset) return;
-            resetBowl(true);
-            Object.entries(preset.items).forEach(([id, count], idx) => {
-                for (let i = 0; i < count; i++) {
-                    setTimeout(() => {
-                        addIngredient(id, true);
-                    }, (idx * 60) + (i * 25));
-                }
-            });
-            setTimeout(() => {
-                showToast(`${preset.title} 레시피를 담았습니다`);
-            }, 480);
-        }
-
-        // 초기화
-        function resetBowl(silent = false) {
-            addedCounts = {};
-            blobs = [];
-            particles = [];
-            fallingDrops = [];
-            stirTrail = [];
-            swirlVelocity = 0;
-            mixProgress = 0;
-            blendedColor = { r: 249, g: 246, b: 240 };
-            document.getElementById('empty-overlay').style.opacity = '1';
-            document.getElementById('status-badge').textContent = '재료를 담아주세요';
-            updateRecipeUI();
-            if (!silent) showToast('앞접시를 비웠습니다');
-        }
-
-        // 레시피 UI 및 맛 밸런스 업데이트
-        function updateRecipeUI() {
-            const list = document.getElementById('recipe-list');
-            const totalEl = document.getElementById('total-count');
-            const entries = Object.entries(addedCounts).filter(([, c]) => c > 0);
-            const total = entries.reduce((sum, [, c]) => sum + c, 0);
-
-            totalEl.textContent = `총 ${total}회`;
-
-            if (entries.length === 0) {
-                list.innerHTML = `<div class="text-center py-8 text-[#8A7968] text-base">아직 담긴 재료가 없어요.<br>맛있는 조합을 만들어 보세요.</div>`;
-                document.getElementById('bar-nutty').style.width = '0%';
-                document.getElementById('bar-spicy').style.width = '0%';
-                document.getElementById('bar-umami').style.width = '0%';
-                return;
-            }
-
-            let nutty = 0, spicy = 0, umami = 0;
-            list.innerHTML = entries.map(([id, count]) => {
-                const ing = INGREDIENTS.find(i => i.id === id);
-                nutty += ing.taste.nutty * count;
-                spicy += ing.taste.spicy * count;
-                umami += ing.taste.umami * count;
-                const percent = Math.round((count / total) * 100);
-                return `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF6F0] border border-[#EAE1D5]">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-4 h-4 rounded-full shadow-inner border border-black/10 shrink-0" style="background-color: ${ing.color}"></span>
-                            <span class="font-bold text-base text-[#33272A]">${ing.name}</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded bg-white text-[#6D5D6E] border border-[#E6DCD1]">${percent}%</span>
-                        </div>
-                        <span class="text-sm font-bold text-[#9E2A2B]">${count} ${ing.unit}</span>
-                    </div>
-                `;
-            }).join('');
-
-            const maxTaste = Math.max(nutty, spicy, umami, 10);
-            document.getElementById('bar-nutty').style.width = `${Math.min(100, (nutty / maxTaste) * 100)}%`;
-            document.getElementById('bar-spicy').style.width = `${Math.min(100, (spicy / maxTaste) * 100)}%`;
-            document.getElementById('bar-umami').style.width = `${Math.min(100, (umami / maxTaste) * 100)}%`;
-        }
-
-        // 토스트 알림
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.style.opacity = '1';
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.style.opacity = '0';
-            }, 2000);
-        }
-
-        // 메인 Canvas 애니메이션 루프
-        function animate() {
-            ctx.clearRect(0, 0, canvasSize, canvasSize);
-
-            ctx.save();
+        // 다진 마늘, 파, 가루 입자
+        particles.forEach(p => {
+          const px = cx + p.nx * innerR;
+          const py = cy + p.ny * innerR;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.88;
+          if (p.shape === 'ring') {
             ctx.beginPath();
-            ctx.arc(centerX, centerY, bowlRadius, 0, Math.PI * 2);
-            ctx.clip();
+            ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.7, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
 
-            // 소용돌이 물리 업데이트
-            if (swirlVelocity > 0.001) {
-                globalAngle += swirlVelocity;
-                mixProgress = Math.min(1, mixProgress + swirlVelocity * 0.055);
+        // 소스 표면 촉촉한 광택
+        if (mixProgress > 0.2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(cx - innerR * 0.22, cy - innerR * 0.24, innerR * 0.3, innerR * 0.12, -0.6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.fill();
+          ctx.restore();
+        }
 
-                blobs.forEach(b => {
-                    const dist = Math.hypot(b.nx, b.ny);
-                    const angle = Math.atan2(b.ny, b.nx) + swirlVelocity * (1.25 - dist * 0.55);
-                    b.nx = Math.cos(angle) * dist;
-                    b.ny = Math.sin(angle) * dist;
-                    b.angle += swirlVelocity * 0.9;
-                    clampNormalized(b, 0.58);
-                });
+        ctx.restore();
+      }
 
-                particles.forEach(p => {
-                    const dist = Math.hypot(p.nx, p.ny);
-                    const angle = Math.atan2(p.ny, p.nx) + swirlVelocity * (1.5 - dist * 0.5);
-                    const spread = dist < 0.72 ? dist + swirlVelocity * 0.09 : dist;
-                    p.nx = Math.cos(angle) * spread;
-                    p.ny = Math.sin(angle) * spread;
-                    p.rot += swirlVelocity * 1.4;
-                    clampNormalized(p, 0.88);
-                });
+      requestAnimationFrame(animate);
+    }
 
-                swirlVelocity *= 0.955;
-            }
+    function getPointerAngle(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return Math.atan2(clientY - (rect.top + rect.height / 2), clientX - (rect.left + rect.width / 2));
+    }
 
-            // 1. 유화된 단일 베이스 소스 레이어 (섞일수록 매끈하고 윤기 있는 한 개의 소스로 채워짐)
-            if (blobs.length > 0 || particles.length > 0) {
-                const baseAlpha = Math.min(1, mixProgress * 1.15);
-                if (baseAlpha > 0.01) {
-                    const bgGrad = ctx.createRadialGradient(
-                        centerX - bowlRadius * 0.14, centerY - bowlRadius * 0.14, bowlRadius * 0.04,
-       
+    function startDrag(e) {
+      isDragging = true;
+      lastAngle = getPointerAngle(e);
+    }
+
+    function moveDrag(e) {
+      if (!isDragging) return;
+      if (e.cancelable) e.preventDefault();
+      const angle = getPointerAngle(e);
+      let delta = angle - lastAngle;
+      if (delta > Math.PI) delta -= Math.PI * 2;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      swirlVelocity = Math.max(-0.28, Math.min(0.28, delta * 1.8));
+      lastAngle = angle;
+    }
+
+    function endDrag() {
+      isDragging = false;
+    }
+
+    canvas.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    canvas.addEventListener('touchstart', startDrag, { passive: true });
+    canvas.addEventListener('touchmove', moveDrag, { passive: false });
+    window.addEventListener('touchend', endDrag);
+
+    document.getElementById('mixBtn').addEventListener('click', () => {
+      if (blobs.length === 0 && particles.length === 0) return;
+      swirlVelocity = 0.22;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.keys(counts).forEach(k => delete counts[k]);
+      blobs.length = 0;
+      particles.length = 0;
+      mixProgress = 0;
+      swirlVelocity = 0;
+      updateUI();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        Object.keys(counts).forEach(k => delete counts[k]);
+        blobs.length = 0;
+        particles.length = 0;
+        mixProgress = 0;
+        swirlVelocity = 0;
+
+        const recipe = PRESETS[btn.dataset.preset];
+        Object.entries(recipe).forEach(([id, amount]) => {
+          for (let i = 0; i < amount; i++) {
+            addIngredient(id);
+          }
+        });
+      });
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    renderSauceBar();
+    resizeCanvas();
+    updateUI();
+    animate();
+  </script>
+</body>
+</html>
