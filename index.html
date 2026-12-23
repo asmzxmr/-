@@ -889,9 +889,8 @@
 
         const blended = getBlendedColor();
 
-                // 섞인 단일 베이스 소스
+        // 섞인 단일 베이스 소스 (실제 소스류가 담겨 있을 때만 표시)
         if (blobs.length > 0) {
-          
           const baseAlpha = Math.min(0.98, 0.22 + mixProgress * 0.78);
           const poolR = innerR * (0.45 + mixProgress * 0.51);
           const darkColor = { r: blended.r * 0.76, g: blended.g * 0.76, b: blended.b * 0.76 };
@@ -958,8 +957,8 @@
           ctx.restore();
         });
 
-        // 소스 표면 촉촉한 광택
-        if (mixProgress > 0.18) {
+        // 소스 표면 촉촉한 광택 (소스류가 있을 때만 표시)
+        if (blobs.length > 0 && mixProgress > 0.18) {
           ctx.save();
           ctx.beginPath();
           ctx.ellipse(cx - innerR * 0.22, cy - innerR * 0.24, innerR * 0.32, innerR * 0.12, -0.6, 0, Math.PI * 2);
